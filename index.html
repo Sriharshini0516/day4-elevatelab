@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Site — Gradient + Sticky Footer</title>
+  <style>
+    /* ===== Global ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #fff;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #6a11cb, #444, #000);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+    }
+    .logo { font-weight: 700; font-size: 1.25rem; }
+
+    /* Hamburger Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .menu-toggle .bar {
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: #fff;
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1), opacity .25s ease;
+    }
+
+    /* Nav links (desktop) */
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.06); }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      flex: 1; /* pushes footer down */
+    }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 12px; }
+    .hero p { font-size: 1.05rem; margin-bottom: 18px; }
+    .hero button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      color: #222;
+      font-weight: 600;
+    }
+
+    /* ===== Content ===== */
+    .content {
+      display: flex;
+      gap: 16px;
+      padding: 28px 20px;
+      justify-content: space-around;
+    }
+    .card {
+      flex: 1 1 0;
+      background: rgba(255,255,255,0.08);
+      padding: 18px;
+      margin: 6px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 60px;
+        background: rgba(0,0,0,0.9);
+        flex-direction: column;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height .38s cubic-bezier(.2,.9,.3,1);
+      }
+      .nav-links.active { max-height: 300px; }
+      .nav-links li { border-top: 1px solid rgba(255,255,255,0.05); }
+      .content { flex-direction: column; }
+      .menu-toggle.active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle.active .bar:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+      .menu-toggle.active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">MySite</div>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <ul id="nav-links" class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Responsive Site with Gradient</h1>
+  <p>Footer stays at the bottom. Background is a purple-grey-black gradient.</p>
+  <button>Learn More</button>
+</section>
+
+<section class="content">
+  <div class="card">
+    <h2>Feature One</h2>
+    <p>Fully responsive layout with smooth menu animation.</p>
+  </div>
+  <div class="card">
+    <h2>Feature Two</h2>
+    <p>Sticky footer using flexbox layout.</p>
+  </div>
+  <div class="card">
+    <h2>Feature Three</h2>
+    <p>Purple, grey, and black animated gradient background.</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 MySite — All Rights Reserved
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>
